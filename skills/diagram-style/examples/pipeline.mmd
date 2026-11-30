@@ -1,0 +1,26 @@
+flowchart LR
+    input(["User input"])
+    A["<b>A</b> · admit"]
+    stream{{"<b>Model stream</b>"}}
+    B[("<b>B</b> · store answer<br/>+ tool calls")]
+    C[("<b>C</b> · store<br/>tool intent")]
+    run["<b>Run tool</b><br/>side effect!"]
+    D["<b>D</b> · crash here<br/>= uncertain"]
+    E[("<b>E</b> · store<br/>result")]
+
+    input --> A --> stream --> B --> C --> run --> E --> stream
+    run -.- D
+
+    classDef actor fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef ctrl fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef store fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef exec fill:#fee2e2,stroke:#dc2626,color:#0f172a
+    classDef model fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#0f172a
+    classDef note fill:#fafaf9,stroke:#a8a29e,color:#44403c,stroke-dasharray:3 3
+    class input actor
+    class A ctrl
+    class stream model
+    class B,C,E store
+    class run exec
+    class D note

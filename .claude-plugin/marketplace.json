@@ -1,0 +1,16 @@
+{
+  "name": "skills",
+  "owner": {
+    "name": "nikitazigman"
+  },
+  "metadata": {
+    "description": "Personal skills for Claude Code and Codex"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "Code style, writing, diagram and long-document skills"
+    }
+  ]
+}

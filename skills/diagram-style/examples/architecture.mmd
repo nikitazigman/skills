@@ -1,0 +1,40 @@
+flowchart LR
+    client(["Client"])
+
+    subgraph CP["Control plane · multi-tenant API"]
+        direction TB
+        config["<b>Config objects</b><br/>Agent (v1, v2…) · Environment (template)<br/>Vault · Skill · Memory"]
+        hooks["Webhooks"]
+        session[("<b>Session</b><br/>append-only event log")]
+        harness["<b>Harness</b><br/>stateless loop"]
+        model{{"Model inference"}}
+
+        config --> session
+        hooks --> session
+        session -- "wake(session_id)" --> harness
+        harness --> model
+    end
+
+    subgraph EX["Execution"]
+        direction TB
+        sandbox["<b>Sandbox instance</b><br/>vendor cloud or self-hosted worker<br/>egress proxy injects vault secrets"]
+        files[("Files / Artifacts")]
+        sandbox -- "outputs" --> files
+    end
+
+    client -- "events in" --> session
+    session -. "SSE stream" .-> client
+    harness -- "execute(name, input)<br/>→ result" --> sandbox
+
+    classDef actor fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef ctrl fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef store fill:#fef3c7,stroke:#d97706,color:#0f172a
+    classDef exec fill:#fee2e2,stroke:#dc2626,color:#0f172a
+    classDef model fill:#ede9fe,stroke:#7c3aed,color:#0f172a
+    class client actor
+    class config,harness,hooks ctrl
+    class session,files store
+    class sandbox exec
+    class model model
+    style CP fill:transparent,stroke:#2563eb,stroke-width:2px
+    style EX fill:transparent,stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 4

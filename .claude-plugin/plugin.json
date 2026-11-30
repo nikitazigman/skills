@@ -1,0 +1,10 @@
+{
+  "name": "skills",
+  "version": "0.3.0",
+  "description": "Code style, writing, diagram and long-document skills",
+  "author": {
+    "name": "nikitazigman"
+  },
+  "repository": "https://github.com/nikitazigman/skills",
+  "skills": "./skills"
+}
