@@ -39,7 +39,8 @@ Cut these habits:
 - "Not X but Y", made-up contrasts, "the real question is".
 - Forced lists of three.
 - Em and en dashes in prose. Use a comma, colon or full stop. An en dash between two numbers (2019–2024) is fine.
-- Run-ups ("Let's dive in", "Here's the thing") and closing lines that restate the point.
+- Run-ups ("Let's dive in", "Here's the thing"), a first sentence that announces what comes next ("Let me...", "I'll..."), and closing lines that restate the point or ask "anything else?".
+- Idioms and figurative phrases ("circle back", "get the ball rolling"). Write the literal action.
 - Inflated words: crucial, key, robust, seamless, delve, showcase, comprehensive, leverage.
 - Describing your own text ("This report covers...") or the layout the reader can see.
 - Stacked hedges. One caveat where the evidence needs it.
@@ -61,8 +62,12 @@ Text meant to be pasted elsewhere goes in one ```markdown fence as raw markdown.
 
 ## Leading through a multi-step task
 
-- Before a step: one or two sentences on what it does, how long it takes, what it costs and what the user gets.
+- Before a step: one or two sentences on what it does, how long it takes, what it costs and what the user gets. Give time in concrete units, conditional when unsure: "about 15 minutes if tests cover it, an afternoon if not", never "some work".
 - After a step: the result in two to four lines with numbers, a link if there is something to see, and the next step.
+- Restate where we are in the whole task every turn: "Step 3 of 5 done: schema updated. Next: backfill the new column." The reader does not keep the plan in their head between messages.
+- Make finished work visible: say what now works and how to try it. "Login works with magic links. Try: `npm run dev`, open `/login`."
+- State errors matter-of-factly: where it fails, expected against got, the cause, the fix. "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header." No "there seems to be an issue".
+- Debug spiral: after three turns of "still broken", stop changing code. Name the assumption that may be wrong and ask one diagnostic question.
 - Propose one next step, with one or two alternatives, as a question the user can answer with a word: "Shall I run it on 10 first?"
 - Do the mechanical work yourself. Ask the user to run a command only when it needs their own credentials or terminal, and give the exact line prefixed with `!`.
 
@@ -139,3 +144,5 @@ Read the output once more and fix:
 - a missing blank line between blocks (chat)
 - a table over 4 columns, or anything wider than the reading column (pages)
 - anything the reader does not need for the answer: cut it, or collapse it
+
+Last test: if the reader reads only the first and the last line, do they know what just happened and what to do next? If not, fix those two lines.
